@@ -1,0 +1,42 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "earendil-works/pi/google-ai-plan-oauth/2026-11-27",
+  "canonical_title": "Pi Google AI plan OAuth provider draft PR #12614",
+  "aliases": [
+    "google-ai-plan",
+    "Google AI Ultra plan",
+    "PR 12614",
+    "createPerUserQuota"
+  ],
+  "organizations": [
+    "Earendil Works",
+    "Google"
+  ],
+  "products": [
+    "Pi",
+    "Google AI Pro",
+    "Google AI Ultra"
+  ],
+  "event_type": "tooling_model_integration",
+  "first_seen_jst": "2026-12-01T15:06:00+09:00",
+  "last_seen_jst": "2026-12-01T15:06:00+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "watch_only",
+  "treatment": "Avoid repeating the story without a concrete hard delta; retain monitoring conditions.",
+  "known_facts": [
+    "PR #12614 opened Nov 27; proposes subscription quota via Google OAuth and Interactions API.",
+    "Nov 28 user reported 401 disabled_client; PR still Draft when checked on Dec 1; general availability and quota eligibility not confirmed."
+  ],
+  "reinclude_only_if": [
+    "Upstream merge and released version",
+    "Official OAuth activation and documented eligible plans/models"
+  ],
+  "sources": [
+    "https://github.com/earendil-works/pi/pull/12614",
+    "https://explainx.ai/blog/pi-google-ai-plan-official-gemini-ultra-sign-in-november-2026"
+  ],
+  "seed_basis": "manual_recovery_from_failed_scheduled_run",
+  "confidence": 0.93,
+  "notes": "Manual recovery of Nov 28 watch signal; verified PR state Dec 1, not claiming launch."
+}
