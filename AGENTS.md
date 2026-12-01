@@ -1,6 +1,6 @@
 # Agent Editing Rules
 
-This repo is a narrow shared ledger for `LLM Midday Brief` and `LLM Night Lite`.
+This repo is the durable LLM/AI intelligence ledger. `LLM Night Lite` is the sole active scheduled operator; historical report labels impose no dependency.
 
 Before editing, read:
 
@@ -9,6 +9,8 @@ Before editing, read:
 3. `okf/playbooks/scheduled-run-writeback.md`
 4. `state/llm-news-ledger-template.md`
 5. `state/llm-news-ledger-manifest.json`
+6. `state/llm-news-ledger.md`
+7. `state/llm-news-coverage.json`
 
 ## Current storage model
 
@@ -16,6 +18,7 @@ Canonical duplicate-control state is sharded:
 
 - `topics/**/*.json` contains one small JSON topic record per canonical story.
 - `runs/**/*.jsonl` contains small per-run event logs.
+- `state/llm-news-coverage.json` tracks verified research windows and historical recovery; advance only after verified writeback.
 - `state/llm-news-seen.jsonl` is a legacy bootstrap/import file. Scheduled tasks must not full-fetch or rewrite it.
 
 The OKF files explain how to edit and consume the ledger; they do not replace the JSON schemas.

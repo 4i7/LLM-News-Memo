@@ -4,12 +4,12 @@ title: LLM News Shared Ledger
 description: Canonical duplicate-control state for LLM News scheduled reports.
 resource: https://github.com/4i7/LLM-News-Memo
 tags: [llm-news, duplicate-control, jsonl, schedule-state]
-timestamp: 2026-07-03T15:20:00+09:00
+timestamp: 2026-12-01
 ---
 
 # Contract
 
-The ledger prevents `LLM Midday Brief` and `LLM Night Lite` from re-reporting old LLM/AI news as new.
+The ledger is the durable memory of the sole active scheduled operator `LLM Night Lite`. It prevents duplicate reporting while retaining verified facts and follow-up triggers. Historical report names are provenance, not active dependencies.
 
 # Current canonical state
 
@@ -17,6 +17,7 @@ The ledger prevents `LLM Midday Brief` and `LLM Night Lite` from re-reporting ol
 |---|---|
 | `topics/**/*.json` | Canonical per-topic records. One small JSON file per canonical story. |
 | `runs/**/*.jsonl` | Per-run event logs. One small JSONL file per run or selected topic group. |
+| `state/llm-news-coverage.json` | Verified coverage and backfill progress, separate from dedupe. |
 | `state/llm-news-ledger-manifest.json` | Storage-mode manifest and path contract. |
 | `state/llm-news-ledger-template.md` | Schema and update contract. |
 | `state/llm-news-ledger.md` | Human-readable summary and policy. |
@@ -31,10 +32,14 @@ Repeat coverage requires:
 
 - report label `続報:`
 - a concrete sentence beginning `前回からの差分:`
-- an updated topic JSON file after publication
+- an updated topic JSON file before final output
 - a run event JSONL file recording the selection
 
 If the delta sentence cannot be written, classify the candidate as `DUPLICATE` or `ONGOING_NO_NEWS`.
+
+# Coverage is not deduplication
+
+Event date, publication time, first-seen time and verified coverage are distinct. A historical event newly verified today is a late discovery, not today's event. Old night-only reports and manually recovered run events do not establish full-day coverage. Advance the durable cursor only after verified completion of the stated research window.
 
 # Why sharded storage exists
 

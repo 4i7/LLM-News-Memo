@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "active_run_name": "LLM Night Lite",
+  "live": {
+    "bootstrap_from_jst": "2026-11-27T00:00:00+09:00",
+    "covered_through_jst": null,
+    "last_verified_run_event": null
+  },
+  "historical_backfill": {
+    "from_jst": "2026-09-11T12:00:00+09:00",
+    "remaining_until_jst": "2026-11-27T00:00:00+09:00",
+    "last_verified_run_event": null
+  },
+  "last_verified_at_jst": null,
+  "notes": "Initialized 2026-12-01. The retired midday task last ran 2026-09-11; old night-delta logs and Nov 27–30 recovery do not certify full-day research. No completed live or historical coverage is asserted."
+}

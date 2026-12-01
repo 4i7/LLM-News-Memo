@@ -13,7 +13,13 @@
   "human_summary": "state/llm-news-ledger.md",
   "schema_contract": "state/llm-news-ledger-template.md",
   "okf_entrypoint": "okf/index.md",
-  "writeback_rule": "Scheduled runs must create or update small topic files and create a small run-event file. They must not rewrite the monolithic legacy JSONL.",
-  "forbidden_repositories": ["4i7/knowledge-distiller"],
-  "updated_jst": "2026-07-03T15:20:00+09:00"
+  "writeback_rule": "Write small topic and run-event files, verify them, then advance completed coverage intervals. Never rewrite the legacy JSONL.",
+  "forbidden_repositories": [
+    "4i7/knowledge-distiller"
+  ],
+  "updated_jst": "2026-12-01T15:06:00+09:00",
+  "active_run_name": "LLM Night Lite",
+  "operation_mode": "single_owner_full_day",
+  "coverage_state": "state/llm-news-coverage.json",
+  "coverage_policy": "Durable live cursor plus bounded historical backfill; advance only after verified research and writeback."
 }

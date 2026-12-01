@@ -1,5 +1,11 @@
 # OKF Update Log
 
+## 2026-12-01
+
+* **Single-owner operation**: LLM Night Lite owns the full daily news cycle. Historical daytime records remain unchanged, with no runtime dependency.
+* **Durable coverage**: Added live and historical recovery cursors; old night reports and reconstructed events do not certify full-day coverage.
+* **Completion gate**: Verify topics and run events before advancing completed intervals. Replaced obsolete schedule update and monolithic validation instructions.
+
 ## 2026-09-29
 
 * **Late-September Repo Radar retrospective**: Added `reports/github-repo-radar/2026-09-late-retrospective.md`, consolidating the post-2026-09-17 source window after seven meaningful Radar executions.

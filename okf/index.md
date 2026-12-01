@@ -5,12 +5,14 @@ description: Agent-readable editing contract for the LLM News shared ledger and 
 okf_version: "0.2"
 resource: https://github.com/4i7/LLM-News-Memo
 tags: [llm-news, ledger, schedules, duplicate-control, reports, okf]
-timestamp: 2026-09-29T12:20:00+09:00
+timestamp: 2026-12-01
 ---
 
 # Purpose
 
 This Open Knowledge Format bundle documents how agents should read and edit `4i7/LLM-News-Memo`.
+
+`LLM Night Lite` is the sole active scheduled operator (daily 23:30 JST), responsible for full-day collection, source verification, dedupe, writeback, monitoring and recovery. Historical daytime reports are not a prerequisite. Coverage progress is separate from topic identity.
 
 The current canonical duplicate-control state is sharded:
 
@@ -29,6 +31,7 @@ Read these before editing or running scheduled writeback:
 - [Ledger Editing Playbook](playbooks/editing-ledger.md)
 - [`state/llm-news-ledger-template.md`](../state/llm-news-ledger-template.md)
 - [`state/llm-news-ledger-manifest.json`](../state/llm-news-ledger-manifest.json)
+- [`state/llm-news-coverage.json`](../state/llm-news-coverage.json)
 
 For curated GitHub utility reports, also read:
 

@@ -166,7 +166,62 @@ def article(path: Path, root: Path, kind: str) -> dict:
     }
 
 
+def validate_coverage(root: Path) -> None:
+    """Validate the optional migration-era cursor without treating it as dedupe data."""
+    manifest = root / "state" / "llm-news-ledger-manifest.json"
+    cursor = root / "state" / "llm-news-coverage.json"
+    required = manifest.is_file() and json.loads(manifest.read_text(encoding="utf-8")).get("operation_mode") == "single_owner_full_day"
+    if not cursor.is_file():
+        if required:
+            raise ValueError("Missing coverage cursor")
+        return
+    data = json.loads(cursor.read_text(encoding="utf-8"))
+    if data.get("schema_version") != 1 or data.get("active_run_name") != "LLM Night Lite":
+        raise ValueError("Invalid coverage cursor schema or owner")
+
+    def stamp(value: str) -> datetime:
+        if not isinstance(value, str) or not value.endswith("+09:00"):
+            raise ValueError("Coverage timestamps must be explicit JST")
+        return datetime.fromisoformat(value)
+
+    def verify_event(value: object) -> None:
+        if not isinstance(value, str) or not re.fullmatch(r"runs/20\d{2}-\d{2}-\d{2}/llm-night-[A-Za-z0-9_-]+\.jsonl", value):
+            raise ValueError("Invalid coverage event path")
+        path = root / value
+        if not path.is_file():
+            raise ValueError("Missing coverage event: " + value)
+        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if not rows or any(row.get("record_type") != "run_event" or row.get("run_name") != data["active_run_name"] for row in rows):
+            raise ValueError("Invalid coverage event: " + value)
+
+    live = data["live"]
+    historical = data["historical_backfill"]
+    bootstrap = stamp(live["bootstrap_from_jst"])
+    start = stamp(historical["from_jst"])
+    remaining = stamp(historical["remaining_until_jst"])
+    if not start <= remaining <= bootstrap:
+        raise ValueError("Invalid historical coverage interval")
+    end = live["covered_through_jst"]
+    if end is not None:
+        if stamp(end) <= bootstrap:
+            raise ValueError("Invalid live coverage end")
+        verify_event(live["last_verified_run_event"])
+    elif live["last_verified_run_event"] is not None:
+        raise ValueError("Unadvanced live cursor has event pointer")
+    if remaining < bootstrap:
+        verify_event(historical["last_verified_run_event"])
+    elif historical["last_verified_run_event"] is not None:
+        raise ValueError("Unadvanced historical cursor has event pointer")
+    if end is not None or remaining < bootstrap:
+        checked = stamp(data["last_verified_at_jst"])
+        if end is not None and checked < stamp(end):
+            raise ValueError("Coverage verification predates live end")
+    elif data["last_verified_at_jst"] is not None:
+        raise ValueError("Unadvanced cursor has verification timestamp")
+
+
 def build_catalog(root: Path = ROOT) -> dict:
+    validate_coverage(root)
     topics = [topic(path, root) for path in sorted((root / "topics").rglob("*.json"))]
     topic_index = {entry["topicKey"]: entry for entry in topics}
     if len(topic_index) != len(topics):

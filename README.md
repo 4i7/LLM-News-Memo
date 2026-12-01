@@ -1,16 +1,21 @@
 # LLM News Memo
 
-Dedicated shared ledger repository for scheduled LLM News reports, with a small separate area for explicitly requested curated reports.
+Dedicated LLM/AI intelligence repository operated by the sole daily `LLM Night Lite` task (23:30 JST), with a small separate area for explicitly requested curated reports.
 
 The canonical ledger remains intentionally narrow in scope:
 
-- `LLM Midday Brief`
-- `LLM Night Lite`
+- `LLM Night Lite` — sole collection, analysis, writeback and maintenance owner
 - duplicate control
 - topic treatment rules
 - machine-readable seen-topic state
 
 Do not put unrelated project knowledge, codebase notes, Hermes skills, LLM-Wiki material, or general development notes into the canonical LLM News state.
+
+## Single-owner operation
+
+Since 2026-12-01, ChatGPT owns the entire news cycle. The retired daytime task last ran on 2026-09-11; historical reports are evidence only. Collect from the durable verified cursor to the actual research cutoff, with late-indexing overlap. A separate backfill cursor covers potentially missed daytime news since the last midday run. Neither old evening logs nor repaired records establish continuous full-day coverage.
+
+See [the operational playbook](okf/playbooks/scheduled-run-writeback.md) and [coverage state](state/llm-news-coverage.json). No other news task or chat history is required.
 
 ## Web knowledge browser
 
@@ -38,6 +43,7 @@ Denno-Watchと同様、GitHub Pages上で検索・絞り込み・詳細閲覧を
 | `state/llm-news-ledger-template.md` | Schema and update contract for scheduled tasks. |
 | `topics/` | Current sharded canonical story records. |
 | `runs/` | Current per-run event logs. |
+| `state/llm-news-coverage.json` | Verified live and historical backfill cursors. |
 | `archive/` | User-provided import snapshots for audit/re-import only; not canonical scheduled-task state. |
 | `reports/` | Explicitly requested curated reports kept separate from canonical LLM News duplicate state. |
 | `okf/` | Open Knowledge Format bundle explaining agent editing rules, scheduled-run writeback, and report boundaries. |

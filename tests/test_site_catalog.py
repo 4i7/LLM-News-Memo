@@ -60,6 +60,38 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(build_catalog(self.root)["counts"]["topics"],1)
         self.assertEqual(legacy.read_bytes(),before)
 
+    def test_single_owner_cursor_and_historical_labels(self):
+        manifest = self.root / "state/llm-news-ledger-manifest.json"
+        manifest.write_text(json.dumps({"operation_mode":"single_owner_full_day"}))
+        cursor = self.root / "state/llm-news-coverage.json"
+        with self.assertRaisesRegex(ValueError, "Missing coverage cursor"):
+            build_catalog(self.root)
+        state = {"schema_version":1,"active_run_name":"LLM Night Lite",
+                 "live":{"bootstrap_from_jst":"2026-11-23T00:00:00+09:00",
+                         "covered_through_jst":None,"last_verified_run_event":None},
+                 "historical_backfill":{"from_jst":"2026-09-11T12:00:00+09:00",
+                         "remaining_until_jst":"2026-11-23T00:00:00+09:00","last_verified_run_event":None},
+                 "last_verified_at_jst":None}
+        cursor.write_text(json.dumps(state))
+        old = self.root / "runs/2026-11-23/midday.jsonl"
+        old.write_text(json.dumps({"record_type":"run_event","run_name":"LLM Midday Brief",
+                                  "classification":"DUPLICATE","topic_key":"acme/story/2026-11-23"})+"\n")
+        event = self.root / "runs/2026-11-23/llm-night-no-news.jsonl"
+        event.write_text(json.dumps({"record_type":"run_event","schema_version":2,
+            "run_name":"LLM Night Lite","run_time_jst":"2026-11-23T23:30:00+09:00",
+            "classification":"ONGOING_NO_NEWS","topic_key":None,"topic_record_path":None,
+            "notes":"Completed research window; no candidate decisions"})+"\n")
+        state["live"].update(covered_through_jst="2026-11-23T23:30:00+09:00",
+                             last_verified_run_event="runs/2026-11-23/llm-night-no-news.jsonl")
+        state["last_verified_at_jst"]="2026-11-23T23:31:00+09:00"
+        cursor.write_text(json.dumps(state))
+        index = build_catalog(self.root)
+        self.assertEqual(index["counts"]["runs"],3)
+        self.assertTrue(any(d.get("tags") == ["LLM Midday Brief"] for d in index["documents"]))
+        event.unlink()
+        with self.assertRaisesRegex(ValueError, "Missing coverage event"):
+            build_catalog(self.root)
+
     def test_invalid_jsonl_fails_build(self):
         (self.root / "runs/2026-11-23/night.jsonl").write_text("{bad json\n")
         with self.assertRaisesRegex(ValueError,"night.jsonl:1"):

@@ -31,7 +31,7 @@ They must not be written into:
 - `state/llm-news-seen.jsonl`;
 - `state/llm-news-ledger.md`.
 
-The LLM News schedules must not read these reports as seen-topic state or attempt to update them during normal news writeback.
+The active LLM News operator must not read these reports as seen-topic state or attempt to update them during normal news writeback.
 
 # Required report properties
 

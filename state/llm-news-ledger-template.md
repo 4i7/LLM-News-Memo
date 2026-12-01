@@ -1,6 +1,6 @@
 # LLM News Ledger Template and Update Contract
 
-This document defines the stable shared-memory format for `LLM Midday Brief` and `LLM Night Lite`.
+This is the stable shared-memory format for the sole active full-day operator `LLM Night Lite`. Historical report names remain valid provenance; new writes use LLM Night Lite.
 
 ## Current storage model
 
@@ -10,6 +10,7 @@ The ledger now uses sharded small files to avoid connector output limits and uns
 |---|---|
 | `topics/**/*.json` | Canonical per-topic records. One small JSON file per canonical story. |
 | `runs/**/*.jsonl` | Per-run event logs. Small append-style files created per scheduled run. |
+| `state/llm-news-coverage.json` | Verified live and historical backfill cursors, separate from topic identity. |
 | `state/llm-news-ledger-manifest.json` | Storage-mode manifest and path contract. |
 | `state/llm-news-ledger.md` | Human-readable summary and policy file. |
 | `state/llm-news-seen.jsonl` | Legacy bootstrap/import seed. Do not full-fetch or rewrite from scheduled runs. |
@@ -44,7 +45,7 @@ Each topic file is a single JSON object.
   "event_type": "model_release|availability_restore|pricing|benchmark|tooling_model_integration|policy_corporate|safety_security_report|science_life_sciences_follow_up|outage|rumor|other",
   "first_seen_jst": "YYYY-MM-DDTHH:mm:ss+09:00",
   "last_seen_jst": "YYYY-MM-DDTHH:mm:ss+09:00",
-  "last_report": "LLM Midday Brief|LLM Night Lite",
+  "last_report": "LLM Night Lite",
   "coverage_status": "covered|covered_watch|watch_only|duplicate|superseded",
   "treatment": "How future runs should treat this story.",
   "known_facts": ["Fact already covered."],
@@ -64,7 +65,7 @@ Each run event file is JSONL. Each non-empty line is one JSON object.
 {
   "record_type": "run_event",
   "schema_version": 2,
-  "run_name": "LLM Midday Brief|LLM Night Lite",
+  "run_name": "LLM Night Lite",
   "run_time_jst": "YYYY-MM-DDTHH:mm:ss+09:00",
   "classification": "NEW|FOLLOW_UP|DUPLICATE|ONGOING_NO_NEWS|UNCONFIRMED_SIGNAL",
   "topic_key": "organization/product/event-type/YYYY-MM-DD",
@@ -72,6 +73,17 @@ Each run event file is JSONL. Each non-empty line is one JSON object.
   "notes": ""
 }
 ```
+
+New runs use the active run name. Existing records with historical names remain valid. topic_record_path may be null when no canonical record exists. If no candidate decisions exist, a run-level ONGOING_NO_NEWS marker may have both topic fields null; notes must state the actual window and whether research was complete. Do not create a fictional topic. Record actual researched windows and completion status in every new run file's notes.
+
+## Coverage state schema (separate version 1)
+
+- schema_version: 1; active_run_name: LLM Night Lite.
+- live.bootstrap_from_jst: immutable migration lower bound; live.covered_through_jst: initially null, then monotonically increasing verified contiguous end; live.last_verified_run_event: null or corresponding existing JSONL path.
+- historical_backfill.from_jst: immutable lower bound; historical_backfill.remaining_until_jst: monotonically decreasing exclusive end of outstanding interval, equal to from_jst when complete; historical_backfill.last_verified_run_event: null or corresponding existing JSONL path.
+- last_verified_at_jst: null until an interval advances, then actual verification timestamp; notes: provenance and limitations.
+
+All timestamps are explicit JST ISO 8601. Never infer completion from existence of a run. Use SHA-protected writes and verify the cursor and referenced records at final main HEAD. See the playbook for completion rules.
 
 ## Topic-key rules
 
@@ -122,7 +134,8 @@ Before emitting the final scheduled report:
 5. Optionally update `state/llm-news-ledger.md` as a compact human summary.
 6. Do not full-fetch, append to, or rewrite `state/llm-news-seen.jsonl`.
 7. If a SHA conflict occurs on a topic file, re-fetch, merge again, and retry once.
-8. If writeback still fails, state `LEDGER_WRITE_FAILED` in the final report.
+8. Verify writes, advance only completed coverage intervals, and verify the cursor; leave unsearched windows pending.
+9. If writeback fails, state `LEDGER_WRITE_FAILED`; report other incomplete stages accurately.
 
 ## Maintenance principle
 

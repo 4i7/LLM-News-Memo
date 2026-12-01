@@ -4,7 +4,7 @@ title: Editing the LLM News Ledger
 description: Minimal rules for agents that edit the shared ledger repository.
 resource: https://github.com/4i7/LLM-News-Memo
 tags: [agent-editing, jsonl, okf, ledger-maintenance]
-timestamp: 2026-07-03T15:00:00+09:00
+timestamp: 2026-12-01
 ---
 
 # Read Order
@@ -12,7 +12,7 @@ timestamp: 2026-07-03T15:00:00+09:00
 1. Read [`AGENTS.md`](../../AGENTS.md).
 2. Read [`okf/index.md`](../index.md).
 3. Read [`state/llm-news-ledger-template.md`](../../state/llm-news-ledger-template.md).
-4. Read the current [`state/llm-news-seen.jsonl`](../../state/llm-news-seen.jsonl).
+4. Read the manifest, scheduled-run playbook and [`state/llm-news-coverage.json`](../../state/llm-news-coverage.json). Never full-fetch or rewrite the legacy seed.
 
 # Edit Rules
 
@@ -57,8 +57,8 @@ Do not create a second topic for the same story.
 
 Before committing:
 
-- Parse `state/llm-news-seen.jsonl` as JSONL.
-- Confirm exactly one `meta` record.
-- Confirm all `topic_key` values are unique.
+- Parse changed topic JSON, run JSONL and coverage JSON; check required fields and references.
+- Confirm canonical topic keys are unique against relevant paths/search; the catalog checks global key uniqueness.
+- Advance coverage only after research and verified event/topic writeback.
 - Run `git diff --check`.
 - If OKF files changed, confirm every non-reserved `.md` file under `okf/` has YAML frontmatter with `type`.
