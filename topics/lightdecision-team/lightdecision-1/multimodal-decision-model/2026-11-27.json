@@ -1,0 +1,42 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "lightdecision-team/lightdecision-1/multimodal-decision-model/2026-11-27",
+  "canonical_title": "LightDecision-1 open-vocabulary multimodal probabilistic decision models",
+  "aliases": [
+    "LightDecision-1",
+    "LightDecision-1 4B",
+    "LightDecision-1 27B",
+    "arXiv 2611.37375"
+  ],
+  "organizations": [
+    "LightDecision-1 Team"
+  ],
+  "products": [
+    "LightDecision-1 4B",
+    "LightDecision-1 27B"
+  ],
+  "event_type": "model_release",
+  "first_seen_jst": "2026-12-01T15:06:00+09:00",
+  "last_seen_jst": "2026-12-01T15:06:00+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered_watch",
+  "treatment": "Avoid repeating the story without a concrete hard delta; retain monitoring conditions.",
+  "known_facts": [
+    "arXiv submission dated Nov 27 12:44:19 UTC; paper and Hugging Face model pages verified during recovery. Exact initial public availability not established.",
+    "Models jointly score variable natural-language options in a single forward pass; 27B authors report 41.33% GameWorld progress (not success) and 48.67% EmbodiedBench-Habitat success.",
+    "Software engineering orchestration performance and independent calibration verification not established."
+  ],
+  "reinclude_only_if": [
+    "Independent benchmark or calibration results",
+    "New runtime/quantization support or code-task evaluation"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2611.37375",
+    "https://huggingface.co/shenjunhao/lightdecision-1-4b",
+    "https://huggingface.co/shenjunhao/lightdecision-1-27b"
+  ],
+  "seed_basis": "manual_recovery_from_failed_scheduled_run",
+  "confidence": 0.94,
+  "notes": "Manual recovery of Nov 30 watch item; Nov 27 is submission date, not proof of public release that night."
+}
