@@ -1,0 +1,37 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "google-deepmind/gemini/recursive-self-improvement-interview/2026-11-29",
+  "canonical_title": "DeepMind chief attributes recent Gemini progress to recursive self-improvement",
+  "aliases": [
+    "Koray Kavukcuoglu",
+    "DeepMind RSI",
+    "recursive self-improvement"
+  ],
+  "organizations": [
+    "Google DeepMind"
+  ],
+  "products": [
+    "Gemini"
+  ],
+  "event_type": "other",
+  "first_seen_jst": "2026-12-01T15:06:00+09:00",
+  "last_seen_jst": "2026-12-01T15:06:00+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered_watch",
+  "treatment": "Avoid repeating the story without a concrete hard delta; retain monitoring conditions.",
+  "known_facts": [
+    "FT interview published Nov 29 05:00 UTC (14:00 JST) attributes recent capability gains and release cadence to AI-assisted improvement; human oversight remains.",
+    "No quantified contribution or evidence of a fully autonomous recursive loop established."
+  ],
+  "reinclude_only_if": [
+    "Reproducible measurement of AI contribution",
+    "Official technical details or independent verification"
+  ],
+  "sources": [
+    "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1"
+  ],
+  "seed_basis": "manual_recovery_from_failed_scheduled_run",
+  "confidence": 0.85,
+  "notes": "Manual retrospective research for missing Nov 29 night run; not a claim that original run covered this."
+}
