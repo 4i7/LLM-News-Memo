@@ -1,0 +1,37 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "meta/muse/shopping-agent-independent-test/2026-11-30",
+  "canonical_title": "Reuters practical shopping test of Meta Muse shows retailer access limitations",
+  "aliases": [
+    "Meta Muse shopping",
+    "Can an AI shopping assistant make Santa's job easier?"
+  ],
+  "organizations": [
+    "Meta",
+    "Reuters"
+  ],
+  "products": [
+    "Muse"
+  ],
+  "event_type": "other",
+  "first_seen_jst": "2026-12-01T15:06:00+09:00",
+  "last_seen_jst": "2026-12-01T15:06:00+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered",
+  "treatment": "Avoid repeating the story without a concrete hard delta; retain monitoring conditions.",
+  "known_facts": [
+    "Reuters published Nov 30 11:02 UTC (20:02 JST); tested five gift recipients with $200 budget during Nov 9–20.",
+    "Retailer bot blocking prevented some purchases; some purchases succeeded. This is an independent practical test, not a standardized benchmark."
+  ],
+  "reinclude_only_if": [
+    "Material change in retailer interoperability",
+    "New reproducible agent shopping evaluation"
+  ],
+  "sources": [
+    "https://www.reuters.com/technology/can-an-ai-shopping-assistant-make-santas-job-easier-2026-11-30/"
+  ],
+  "seed_basis": "manual_recovery_from_failed_scheduled_run",
+  "confidence": 0.95,
+  "notes": "Manual recovery from Nov 30 incomplete writeback."
+}
