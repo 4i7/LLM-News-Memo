@@ -92,6 +92,50 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing coverage event"):
             build_catalog(self.root)
 
+    def test_japanese_summary_coverage_and_search(self):
+        manifest = self.root / "state/llm-news-ledger-manifest.json"
+        manifest.write_text(json.dumps({"browser_summary_policy":"ja_one_sentence_v1"}))
+        sidecars = self.root / "state/browser-summaries-ja"
+        sidecars.mkdir()
+        (self.root / "state/browser-summary-legacy-runs.json").write_text(json.dumps(["runs/2026-11-23/night.jsonl"]))
+        with self.assertRaisesRegex(ValueError, "Missing or invalid Japanese summary"):
+            build_catalog(self.root)
+        data = {
+            "topics/acme/story.json":"新しいモデルを公開しました。",
+            "reports/llm-news/sample.md":"調査結果をまとめています。",
+            "okf/guide.md":"運用手順を説明しています。",
+            "state/llm-news-ledger.md":"台帳の管理規則です。"
+        }
+        (sidecars / "history.json").write_text(json.dumps(data,ensure_ascii=False),encoding="utf-8")
+        index = build_catalog(self.root)
+        self.assertTrue(all(doc.get("summaryJa") for doc in index["documents"]))
+        topic = next(doc for doc in index["documents"] if doc["kind"] == "topic")
+        run = next(doc for doc in index["documents"] if doc["kind"] == "run")
+        self.assertIn("新しいモデル",topic["searchText"])
+        self.assertEqual(run["summaryJa"],topic["summaryJa"])
+        self.assertIn("当時の差分ではありません",run["summaryContext"])
+        self.assertEqual(run["summary"],"New evidence")
+        topic_file = self.root / "topics/acme/story.json"
+        value = json.loads(topic_file.read_text())
+        value["summary_ja"] = "追加検証の結果を確認しました。"
+        topic_file.write_text(json.dumps(value))
+        topic = next(doc for doc in build_catalog(self.root)["documents"] if doc["kind"] == "topic")
+        self.assertEqual(topic["summaryJa"],value["summary_ja"])
+        self.assertIn(value["summary_ja"],topic["searchText"])
+        new_run = self.root / "runs/2026-11-23/new.jsonl"
+        new_run.write_text((self.root / "runs/2026-11-23/night.jsonl").read_text())
+        with self.assertRaisesRegex(ValueError, "Missing Japanese summary for new run event"):
+            build_catalog(self.root)
+
+    def test_event_translation_overrides_historical_fallback(self):
+        path = self.root / "runs/2026-11-23/night.jsonl"
+        value = json.loads(path.read_text())
+        value["summary_ja"] = "新たな根拠を確認しました。"
+        path.write_text(json.dumps(value)+"\n")
+        run = next(doc for doc in build_catalog(self.root)["documents"] if doc["kind"] == "run")
+        self.assertEqual(run["summaryJa"],value["summary_ja"])
+        self.assertNotIn("summaryContext",run)
+
     def test_invalid_jsonl_fails_build(self):
         (self.root / "runs/2026-11-23/night.jsonl").write_text("{bad json\n")
         with self.assertRaisesRegex(ValueError,"night.jsonl:1"):

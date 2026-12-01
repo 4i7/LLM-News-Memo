@@ -37,6 +37,12 @@ Before final output:
 4. Only after successful writeback and verification, update the coverage cursor using the current blob SHA. Advance live and historical independently for completed contiguous intervals only; leave failed/unsearched windows unchanged. Record the event path for each advancement and actual verification timestamp. Preserve migration bounds. Re-read/merge/retry once on SHA conflict, never force overwrite. Re-fetch cursor at its returned commit and main; verify event and topic references at final HEAD. If no interval completes, leave cursor unchanged. Sequential writes must update cursor last.
 5. Optionally update human summary only for material policy/treatment changes. No unrelated repo fallback, archive writes or legacy JSONL rewrites; curated reports stay separate.
 
+# Japanese browser presentation
+
+Every new or materially changed browser-visible topic and run event must include a grounded Japanese one-sentence `summary_ja` (ending in `。`); reports and OKF Markdown use YAML frontmatter `summary_ja`. Keep original content, sources, names and uncertainty. Historical summaries in `state/browser-summaries-ja/*.json` are presentation-only, keyed by exact source path or `runs/...jsonl#<line>`; never use them for dedupe. Inline summaries override historical sidecars. New run events must summarize the actual decision or delta, not a later topic snapshot. If an English record lacks an exact historical event translation, the browser labels its structured decision and any current related-topic overview separately from its original notes.
+
+Write and verify `summary_ja` together with each new or changed topic/run record before advancing coverage. For new reports or guides, follow the same rule. Do not fetch or rewrite all historical presentation sidecars during each run.
+
 # Failure behavior
 
 Actual required GitHub read failure: LEDGER_READ_FAILED; parse failure: LEDGER_PARSE_FAILED; actual write failure: LEDGER_WRITE_FAILED; verification failure: LEDGER_VERIFY_FAILED. Unattempted required work: EXECUTION_INCOMPLETE. Research incomplete but verified persistence: COVERAGE_PARTIAL. Disclose exact failures and outstanding intervals. Continue independent safe work if possible. Never use 4i7/knowledge-distiller or other repositories for fallback.

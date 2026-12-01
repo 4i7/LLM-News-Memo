@@ -2,6 +2,8 @@
 
 ## 2026-12-01
 
+* **Japanese-first browser**: Backfilled Japanese one-sentence overviews for all 190 canonical topics and 28 reports/guides; made summaries prominent on list cards and detail views, added Japanese search, and distinguished historical event decisions from current topic facts. Enforced summary maintenance in the OKF contract and catalog validation.
+
 * **Single-owner operation**: LLM Night Lite owns the full daily news cycle. Historical daytime records remain unchanged, with no runtime dependency.
 * **Durable coverage**: Added live and historical recovery cursors; old night reports and reconstructed events do not certify full-day coverage.
 * **Completion gate**: Verify topics and run events before advancing completed intervals. Replaced obsolete schedule update and monolithic validation instructions.

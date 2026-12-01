@@ -73,3 +73,7 @@ The sole scheduled operator must do the following:
 - `state/llm-news-seen.jsonl` is legacy bootstrap/import evidence.
 - `archive/` is import evidence only.
 - Do not use `4i7/knowledge-distiller` for this workflow.
+
+## Browser summary maintenance
+
+Each new or updated topic and each new event includes a Japanese one-sentence `summary_ja`, verified with the source record; historical presentation sidecars are not canonical duplicate state. Reports and OKF guides use frontmatter `summary_ja`. Preserve original content and uncertainty.

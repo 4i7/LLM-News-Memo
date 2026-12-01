@@ -39,6 +39,7 @@ Each topic file is a single JSON object.
   "schema_version": 2,
   "topic_key": "organization/product/event-type/YYYY-MM-DD",
   "canonical_title": "Short stable title",
+  "summary_ja": "記録された事実と留保を示す日本語の一文です。",
   "aliases": ["alias 1", "alias 2"],
   "organizations": ["Organization"],
   "products": ["Product"],
@@ -68,6 +69,7 @@ Each run event file is JSONL. Each non-empty line is one JSON object.
   "run_name": "LLM Night Lite",
   "run_time_jst": "YYYY-MM-DDTHH:mm:ss+09:00",
   "classification": "NEW|FOLLOW_UP|DUPLICATE|ONGOING_NO_NEWS|UNCONFIRMED_SIGNAL",
+  "summary_ja": "この実行で確認した具体的な差分または判定理由を示す日本語の一文です。",
   "topic_key": "organization/product/event-type/YYYY-MM-DD",
   "topic_record_path": "topics/...json",
   "notes": ""
@@ -75,6 +77,10 @@ Each run event file is JSONL. Each non-empty line is one JSON object.
 ```
 
 New runs use the active run name. Existing records with historical names remain valid. topic_record_path may be null when no canonical record exists. If no candidate decisions exist, a run-level ONGOING_NO_NEWS marker may have both topic fields null; notes must state the actual window and whether research was complete. Do not create a fictional topic. Record actual researched windows and completion status in every new run file's notes.
+
+# Browser summary contract
+
+Every new or materially changed browser-visible topic and run event must include a grounded Japanese one-sentence `summary_ja` (ending in `。`); reports and OKF Markdown use YAML frontmatter `summary_ja`. Keep original content, sources, names and uncertainty. Historical summaries in `state/browser-summaries-ja/*.json` are presentation-only, keyed by exact source path or `runs/...jsonl#<line>`; never use them for dedupe. Inline summaries override historical sidecars. New run events must summarize the actual decision or delta, not a later topic snapshot. If an English record lacks an exact historical event translation, the browser labels its structured decision and any current related-topic overview separately from its original notes.
 
 ## Coverage state schema (separate version 1)
 

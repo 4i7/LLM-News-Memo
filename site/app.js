@@ -144,7 +144,15 @@
     status.textContent = statusLabel(doc.status);
     status.hidden = !doc.status;
     node.querySelector("h3").textContent = doc.title || doc.path;
-    node.querySelector(".card-summary").textContent = doc.summary || "詳細を参照してください。";
+    const overview = node.querySelector(".card-overview");
+    overview.querySelector(".overview-label").textContent = doc.summaryContext || (doc.summaryJa ? "日本語概要" : "概要（原文）");
+    overview.querySelector(".card-summary").textContent = doc.summaryJa || doc.summary || "詳細を参照してください。";
+    const original = node.querySelector(".original-summary");
+    // Keep the original event reason visible for legacy logs lacking a per-event translation.
+    if (doc.summaryContext && doc.summary) {
+      original.textContent = doc.summary;
+      original.hidden = false;
+    }
     const facts = node.querySelector(".doc-meta");
     if (doc.organizations && doc.organizations.length) addText(facts,"span",doc.organizations.slice(0,3).join(" · "));
     if (doc.kind === "run" && doc.detail && doc.detail.run_name) addText(facts,"span",doc.detail.run_name);
@@ -269,6 +277,11 @@
     els.detailTitle.textContent = doc.title;
     els.detailSub.textContent = (KIND_LABELS[doc.kind] || doc.kind) + " / " + shortDate(doc.date);
     els.detailContent.replaceChildren();
+    if (doc.summaryJa) {
+      const overview=addText(els.detailContent,"section","","detail-overview");
+      addText(overview,"h3",doc.summaryContext || "日本語概要");
+      addText(overview,"p",doc.summaryJa);
+    }
     const actions=addText(els.detailContent,"div","","detail-actions");
     addLink(actions,"GitHubの原文を開く",githubUrl(doc));
     if (doc.kind === "topic") topicDetail(els.detailContent,doc);

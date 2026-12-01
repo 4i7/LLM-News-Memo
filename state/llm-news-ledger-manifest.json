@@ -21,5 +21,7 @@
   "active_run_name": "LLM Night Lite",
   "operation_mode": "single_owner_full_day",
   "coverage_state": "state/llm-news-coverage.json",
-  "coverage_policy": "Durable live cursor plus bounded historical backfill; advance only after verified research and writeback."
+  "coverage_policy": "Durable live cursor plus bounded historical backfill; advance only after verified research and writeback.",
+  "browser_summary_policy": "ja_one_sentence_v1",
+  "browser_summary_history": "state/browser-summaries-ja/*.json"
 }

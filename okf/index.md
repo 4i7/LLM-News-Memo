@@ -57,6 +57,12 @@ For curated GitHub utility reports, also read:
 - `reports/` contains explicitly requested curated material and is not canonical LLM News state.
 - `okf/` explains how agents should preserve and update both the ledger contract and report boundaries.
 
+# Browser presentation
+
+Every new or materially changed browser-visible topic and run event must include a grounded Japanese one-sentence `summary_ja` (ending in `。`); reports and OKF Markdown use YAML frontmatter `summary_ja`. Keep original content, sources, names and uncertainty. Historical summaries in `state/browser-summaries-ja/*.json` are presentation-only, keyed by exact source path or `runs/...jsonl#<line>`; never use them for dedupe. Inline summaries override historical sidecars. New run events must summarize the actual decision or delta, not a later topic snapshot. If an English record lacks an exact historical event translation, the browser labels its structured decision and any current related-topic overview separately from its original notes.
+
+The catalog build rejects missing or malformed topic/report/guide summaries and indexes Japanese overview text for search. Preserve historical source records.
+
 # Failure principle
 
 If a scheduled task cannot safely update the ledger, it must report the failure explicitly. It must not pretend dedupe or writeback succeeded.

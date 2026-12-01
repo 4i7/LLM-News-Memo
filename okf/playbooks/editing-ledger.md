@@ -62,3 +62,9 @@ Before committing:
 - Advance coverage only after research and verified event/topic writeback.
 - Run `git diff --check`.
 - If OKF files changed, confirm every non-reserved `.md` file under `okf/` has YAML frontmatter with `type`.
+
+# Browser Japanese overview
+
+Every new or materially changed browser-visible topic and run event must include a grounded Japanese one-sentence `summary_ja` (ending in `。`); reports and OKF Markdown use YAML frontmatter `summary_ja`. Keep original content, sources, names and uncertainty. Historical summaries in `state/browser-summaries-ja/*.json` are presentation-only, keyed by exact source path or `runs/...jsonl#<line>`; never use them for dedupe. Inline summaries override historical sidecars. New run events must summarize the actual decision or delta, not a later topic snapshot. If an English record lacks an exact historical event translation, the browser labels its structured decision and any current related-topic overview separately from its original notes.
+
+When updating a topic, refresh `summary_ja` in the same record. Validate the browser catalog and its tests before publication.

@@ -28,6 +28,8 @@ Denno-Watchと同様、GitHub Pages上で検索・絞り込み・詳細閲覧を
 - **レポート** — `reports/**/*.md` の本文をHTMLとして表示。通常のニュース重複排除には使用しません。
 - **ガイド** — `okf/**/*.md` と人間向け台帳要約を表示。
 
+一覧カードと詳細の冒頭に日本語一文概要を表示し、日本語検索にも対応します。英文原文と出典は保持します。過去の実行ログで個別訳がない場合は、判定と関連トピックの現在の概要を明示して当時の根拠と区別します。新規・更新時は `summary_ja` を原文と一緒に保存します。
+
 `main` の対象ファイルへ変更が入るたび、[`knowledge-browser-pages.yml`](.github/workflows/knowledge-browser-pages.yml) がカタログを再構築しGitHub Pagesにデプロイします。新規ファイルも再帰探索で自動収録されるため、手作業で一覧を書き足す必要はありません。サイトは **読み取り専用** で、正本のJSON/JSONL/Markdownは変更しません。
 
 - 初回公開時はGitHub Actionsのデプロイ完了後に上記URLが有効になります。
@@ -47,6 +49,7 @@ Denno-Watchと同様、GitHub Pages上で検索・絞り込み・詳細閲覧を
 | `archive/` | User-provided import snapshots for audit/re-import only; not canonical scheduled-task state. |
 | `reports/` | Explicitly requested curated reports kept separate from canonical LLM News duplicate state. |
 | `okf/` | Open Knowledge Format bundle explaining agent editing rules, scheduled-run writeback, and report boundaries. |
+| `state/browser-summaries-ja/` | Historical presentation-only Japanese summaries, excluded from dedupe. |
 | `AGENTS.md` | Short editing rules for AI agents touching this repo. |
 
 ## Operating principle

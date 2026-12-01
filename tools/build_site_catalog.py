@@ -113,7 +113,7 @@ def topic(path: Path, root: Path) -> dict:
         "status": str(data.get("coverage_status") or "unknown"),
         "organizations": array(data.get("organizations")),
         "tags": [str(data.get("event_type") or "other")] + array(data.get("products")),
-        "searchText": search_text(data), "detail": data
+        "searchText": search_text(data), "detail": data, "_summary_ja": data.get("summary_ja")
     }
 
 
@@ -162,7 +162,7 @@ def article(path: Path, root: Path, kind: str) -> dict:
         "title": title, "summary": description, "date": stamp, "sortDate": stamp,
         "year": stamp[:4], "status": str(meta.get("status") or "published"),
         "organizations": [], "tags": tags, "searchText": search_text(title, description, tags, body),
-        "bodyHtml": render_markdown(body, name)
+        "bodyHtml": render_markdown(body, name), "_summary_ja": meta.get("summary_ja")
     }
 
 
@@ -220,6 +220,76 @@ def validate_coverage(root: Path) -> None:
         raise ValueError("Unadvanced cursor has verification timestamp")
 
 
+JA = re.compile(r"[\u3041-\u3096\u30a1-\u30fa\u3400-\u9fff]")
+RUN_LABELS = {"NEW":"新規採用", "FOLLOW_UP":"続報採用", "DUPLICATE":"重複除外",
+              "ONGOING_NO_NEWS":"新事実なし・継続監視", "UNCONFIRMED_SIGNAL":"未確認情報"}
+
+
+def japanese_sentence(value: object) -> bool:
+    return isinstance(value, str) and bool(JA.search(value)) and "\n" not in value and value.endswith("。") and value.count("。") == 1
+
+
+def load_ja_summaries(root: Path) -> dict[str, str]:
+    result = {}
+    for path in sorted((root / "state" / "browser-summaries-ja").glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("Invalid Japanese summary map: " + str(path))
+        for key, value in data.items():
+            if key in result or not japanese_sentence(value):
+                raise ValueError("Duplicate or invalid Japanese summary: " + key)
+            result[key] = value
+    return result
+
+
+def apply_ja_summary(doc: dict, value: object, strict: bool) -> None:
+    if not japanese_sentence(value):
+        if value is not None or strict:
+            raise ValueError("Missing or invalid Japanese summary: " + doc["id"])
+        return
+    doc["summaryJa"] = value
+    doc["searchText"] = search_text(doc["searchText"], value)
+
+
+def add_japanese_summaries(documents: list[dict], root: Path) -> None:
+    summaries = load_ja_summaries(root)
+    manifest = root / "state" / "llm-news-ledger-manifest.json"
+    strict = manifest.is_file() and json.loads(manifest.read_text(encoding="utf-8")).get("browser_summary_policy") == "ja_one_sentence_v1"
+    legacy_path = root / "state" / "browser-summary-legacy-runs.json"
+    legacy_runs = set(json.loads(legacy_path.read_text(encoding="utf-8"))) if legacy_path.is_file() else set()
+    by_id = {d["id"]: d for d in documents}
+    valid_keys = {d["path"] if d["kind"] != "run" else d["path"] + "#" + str(d["line"]) for d in documents}
+    if set(summaries) - valid_keys:
+        raise ValueError("Orphan Japanese summary: " + sorted(set(summaries) - valid_keys)[0])
+    for doc in documents:
+        if doc["kind"] == "run":
+            continue
+        inline = doc.pop("_summary_ja", None)
+        apply_ja_summary(doc, inline if inline is not None else summaries.get(doc["path"]), strict)
+    for doc in documents:
+        if doc["kind"] != "run":
+            continue
+        inline = doc["detail"].get("summary_ja")
+        saved = summaries.get(doc["path"] + "#" + str(doc["line"]))
+        if inline is not None or saved is not None:
+            apply_ja_summary(doc, inline if inline is not None else saved, strict)
+            continue
+        if strict and doc["path"] not in legacy_runs:
+            raise ValueError("Missing Japanese summary for new run event: " + doc["id"])
+        # Historical decisions must not inherit later facts as if they were known on that date.
+        label = RUN_LABELS.get(doc["status"], "判定記録")
+        related = by_id.get(doc.get("relatedTopicId"), {})
+        if related.get("summaryJa"):
+            value = related["summaryJa"]
+            doc["summaryContext"] = label + "・関連トピックの現在の概要（当時の差分ではありません）"
+        else:
+            key = doc["topicKey"]
+            value = ("対象「" + key + "」について「" + label + "」と記録しています。" if key
+                     else "この実行では「" + label + "」の記録が作成されています。")
+            doc["summaryContext"] = "実行ログの判定概要（個別の根拠は原文）"
+        apply_ja_summary(doc, value, strict)
+
+
 def build_catalog(root: Path = ROOT) -> dict:
     validate_coverage(root)
     topics = [topic(path, root) for path in sorted((root / "topics").rglob("*.json"))]
@@ -236,6 +306,7 @@ def build_catalog(root: Path = ROOT) -> dict:
         references.append(ledger)
     guides = [article(p, root, "reference") for p in references]
     documents = topics + runs + reports + guides
+    add_japanese_summaries(documents, root)
     return {
         "schemaVersion": 1,
         "generatedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),

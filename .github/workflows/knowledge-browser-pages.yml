@@ -10,6 +10,8 @@ on:
       - "state/llm-news-ledger.md"
       - "state/llm-news-ledger-manifest.json"
       - "state/llm-news-coverage.json"
+      - "state/browser-summaries-ja/**"
+      - "state/browser-summary-legacy-runs.json"
       - "site/**"
       - "tools/build_site_catalog.py"
       - "tools/requirements-site.txt"
@@ -25,6 +27,8 @@ on:
       - "state/llm-news-ledger.md"
       - "state/llm-news-ledger-manifest.json"
       - "state/llm-news-coverage.json"
+      - "state/browser-summaries-ja/**"
+      - "state/browser-summary-legacy-runs.json"
       - "site/**"
       - "tools/build_site_catalog.py"
       - "tools/requirements-site.txt"
@@ -66,6 +70,7 @@ jobs:
           assert counts["topics"] > 0 and counts["runs"] > 0
           assert counts["reports"] > 0 and counts["references"] > 0
           assert len({doc["id"] for doc in data["documents"]}) == counts["total"]
+          assert all(doc.get("summaryJa") for doc in data["documents"]), "Missing Japanese overview"
           assert not any(doc["path"].startswith(("archive/","state/llm-news-seen.jsonl")) for doc in data["documents"])
           print("Catalog validation passed", counts)
           PY

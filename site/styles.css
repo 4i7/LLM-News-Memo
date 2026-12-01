@@ -529,3 +529,14 @@ footer p { max-width: 520px; margin: 6px 0 0; }
   .detail-facts { grid-template-columns: 1fr; gap: 4px; }
   .detail-facts dd { margin-bottom: 12px; }
 }
+
+/* Japanese-first overview: the complete sentence is always visible. */
+.document-card h3 { font-size: 15px; line-height: 1.45; color: var(--muted); margin: 12px 0 0; font-weight: 600; }
+.card-overview { margin-top: 13px; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--surface-soft); border-radius: 0 8px 8px 0; }
+.overview-label { display: block; font-size: 10px; color: var(--accent-strong); font-weight: 700; }
+.document-card .card-summary { display: block; overflow: visible; -webkit-line-clamp: unset; margin: 6px 0 0; font-size: 16px; line-height: 1.7; font-weight: 550; color: var(--text); overflow-wrap: anywhere; }
+.original-summary { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 10px 0 0; overflow-wrap: anywhere; }
+.original-summary[hidden] { display: none; }
+.detail-overview { margin: 0 0 20px; padding: 14px 18px; background: var(--surface-soft); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+.detail-overview h3 { font-size: 12px; color: var(--accent-strong); margin: 0 0 6px; }
+.detail-overview p { margin: 0; line-height: 1.8; font-size: 16px; }
