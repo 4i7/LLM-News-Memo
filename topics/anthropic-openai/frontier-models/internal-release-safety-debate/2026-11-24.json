@@ -16,22 +16,26 @@
   ],
   "event_type": "safety_security_report",
   "first_seen_jst": "2026-11-24T23:29:12+09:00",
-  "last_seen_jst": "2026-11-24T23:29:12+09:00",
+  "last_seen_jst": "2026-12-01T15:06:00+09:00",
   "last_report": "LLM Night Lite",
   "coverage_status": "covered",
   "treatment": "Reinclude only for concrete release or training decisions, new safety requirements or reproducible evaluations.",
   "known_facts": [
     "Axios November 24 reports internal debate over restricting future model releases and training, based on more than two dozen sources.",
-    "OpenAI spokesperson confirms new safety requirements may slow releases; no blanket release halt established."
+    "OpenAI spokesperson confirms new safety requirements may slow releases; no blanket release halt established.",
+    "Nov 30 Reuters 13:57 UTC (22:57 JST) and Dario Amodei's essay confirm Anthropic will experiment with a 14-day wait after frontier model training before applying it to future capabilities R&D; safety-targeted work is excluded.",
+    "Anthropic delayed next model pretraining by at least six weeks from November to January 2027 for weight security and alignment; smaller-scale R&D continues; further delay possible. This was proactive, not a reported incident. No model release date announced."
   ],
   "reinclude_only_if": [
     "Official release or training decision",
     "Published safety requirements or evaluation evidence"
   ],
   "sources": [
-    "https://www.axios.com/2026/11/24/anthropic-openai-unreleased-ai-safety-risks"
+    "https://www.axios.com/2026/11/24/anthropic-openai-unreleased-ai-safety-risks",
+    "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "https://www.reuters.com/business/anthropic-adopt-waiting-period-before-using-frontier-ai-improve-future-ai-models-2026-11-30/"
   ],
   "seed_basis": "scheduled_run",
   "confidence": 0.85,
-  "notes": "Search result displayed publication two minutes earlier at night run; exact absolute publication time not verified. Midday report unavailable; repository search returned no matches."
+  "notes": "Search result displayed publication two minutes earlier at night run; exact absolute publication time not verified. Midday report unavailable; repository search returned no matches. Manual recovery Dec 1: 前回からの差分: Anthropic CEO confirmed a specific pretraining delay and experimental 14-day capabilities-R&D waiting period on Nov 30; not a release halt or an OpenAI decision."
 }
