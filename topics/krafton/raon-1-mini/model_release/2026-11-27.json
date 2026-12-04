@@ -1,0 +1,39 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "krafton/raon-1-mini/model_release/2026-11-27",
+  "canonical_title": "KRAFTON Raon-1 mini open-weight release",
+  "summary_ja": "KRAFTONは30B-A4BのRaon-1 miniをApache 2.0で公開し、6段階の推論強度とGGUFおよびDFlash2によるローカル推論を提供しています。",
+  "aliases": [
+    "Raon-1 mini",
+    "Raon-1-mini"
+  ],
+  "organizations": [
+    "KRAFTON"
+  ],
+  "products": [
+    "Raon-1 mini"
+  ],
+  "event_type": "model_release",
+  "first_seen_jst": "2026-12-04T23:31:01+09:00",
+  "last_seen_jst": "2026-12-04T23:31:01+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered_watch",
+  "treatment": "Track independent evaluation and runtime compatibility.",
+  "known_facts": [
+    "Official model card confirms Apache 2.0 weights, 30B-A4B MoE, six reasoning levels and tool calling.",
+    "Official GGUF and DFlash2 draft repositories are available.",
+    "Release date November 27 is reported by secondary tracker; exact publication time and timezone not verified."
+  ],
+  "reinclude_only_if": [
+    "Independent benchmark or material runtime support change"
+  ],
+  "sources": [
+    "https://huggingface.co/KRAFTON/Raon-1-mini",
+    "https://huggingface.co/KRAFTON/Raon-1-mini-gguf",
+    "https://techjacksolutions.com/ai-news/technology/?tag=gpt-5.5"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.85,
+  "notes": "Primary model card confirms current availability; exact release timestamp unresolved. Search by both aliases returned no matches; exact key absent."
+}
