@@ -1,0 +1,35 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "amazon/ergo/model-release/2026-12-01",
+  "canonical_title": "Amazon Ergo announcement",
+  "summary_ja": "Amazonは12月1日にソフトウェア開発とエージェント業務向けのオープンウェイト推論モデルErgoを発表しました。",
+  "aliases": [
+    "Amazon Ergo",
+    "Ergo"
+  ],
+  "organizations": [
+    "Amazon"
+  ],
+  "products": [
+    "Ergo"
+  ],
+  "event_type": "model_release",
+  "first_seen_jst": "2026-12-09T23:29:33+09:00",
+  "last_seen_jst": "2026-12-09T23:29:33+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered",
+  "treatment": "Reinclude only for verified deployment, weights, pricing or independent evaluation delta.",
+  "known_facts": [
+    "Amazon official announcement dated 2026-12-01 describes Ergo as an open-weights agentic reasoning model for software engineering and enterprise workflows."
+  ],
+  "reinclude_only_if": [
+    "Verified weights/license, API pricing or independent benchmark evidence."
+  ],
+  "sources": [
+    "https://www.aboutamazon.com/amazon-ergo"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.95,
+  "notes": "Publication and announcement date 2026-12-01; exact time not established. Weight availability not independently verified."
+}
