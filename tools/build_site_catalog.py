@@ -166,7 +166,7 @@ def article(path: Path, root: Path, kind: str) -> dict:
     }
 
 
-def validate_coverage(root: Path) -> None:
+def validate_coverage(root: Path) -> dict | None:
     """Validate the optional migration-era cursor without treating it as dedupe data."""
     manifest = root / "state" / "llm-news-ledger-manifest.json"
     cursor = root / "state" / "llm-news-coverage.json"
@@ -218,6 +218,10 @@ def validate_coverage(root: Path) -> None:
             raise ValueError("Coverage verification predates live end")
     elif data["last_verified_at_jst"] is not None:
         raise ValueError("Unadvanced cursor has verification timestamp")
+    return {
+        "liveStart": bootstrap.isoformat(), "liveEnd": stamp(end).isoformat() if end is not None else None,
+        "historyStart": start.isoformat(), "historyEnd": remaining.isoformat(),
+    }
 
 
 JA = re.compile(r"[\u3041-\u3096\u30a1-\u30fa\u3400-\u9fff]")
@@ -291,7 +295,7 @@ def add_japanese_summaries(documents: list[dict], root: Path) -> None:
 
 
 def build_catalog(root: Path = ROOT) -> dict:
-    validate_coverage(root)
+    coverage = validate_coverage(root)
     topics = [topic(path, root) for path in sorted((root / "topics").rglob("*.json"))]
     topic_index = {entry["topicKey"]: entry for entry in topics}
     if len(topic_index) != len(topics):
@@ -309,6 +313,7 @@ def build_catalog(root: Path = ROOT) -> dict:
     add_japanese_summaries(documents, root)
     return {
         "schemaVersion": 1,
+        "coverage": coverage,
         "generatedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "counts": {"topics": len(topics), "runs": len(runs), "reports": len(reports), "references": len(guides), "total": len(documents)},
         "years": sorted({item["year"] for item in documents if item["year"]}, reverse=True),

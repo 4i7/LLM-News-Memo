@@ -34,6 +34,34 @@
     const match = str(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
     return match ? match[1] + "." + match[2] + "." + match[3] : "日付不明";
   }
+  const jstClock = new Intl.DateTimeFormat("ja-JP", {
+    timeZone:"Asia/Tokyo", year:"numeric", month:"2-digit", day:"2-digit",
+    hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"
+  });
+  function jstText(value) {
+    if (typeof value !== "string") return null;
+    const time=Date.parse(value);
+    return Number.isFinite(time) ? jstClock.format(time) : null;
+  }
+  function showCoverage(catalog) {
+    let latest=null;
+    for (const doc of catalog.documents) {
+      const event=doc.kind === "run" && doc.detail;
+      if (!event || event.run_name !== "LLM Night Lite" || typeof event.run_time_jst !== "string"
+          || !event.run_time_jst.endsWith("+09:00")) continue;
+      const time=Date.parse(event.run_time_jst);
+      if (Number.isFinite(time) && (latest === null || time > latest)) latest=time;
+    }
+    $("#night-record").textContent=latest === null ? "時刻付き記録なし" : jstClock.format(latest);
+    const c=catalog.coverage;
+    if (!c) return;
+    const from=jstText(c.liveStart), until=jstText(c.liveEnd);
+    const pastFrom=jstText(c.historyStart), pastUntil=jstText(c.historyEnd);
+    $("#live-coverage").textContent=!from ? "未確認" : c.liveEnd === null ?
+      from+" 以降の連続確認なし" : until ? from+" から "+until+" まで" : "未確認";
+    $("#past-coverage").textContent=!pastFrom || !pastUntil ? "未確認" :
+      Date.parse(c.historyStart) === Date.parse(c.historyEnd) ? "対象期間は確認済み" : pastFrom+" から "+pastUntil+" まで";
+  }
   function statusLabel(value) { return STATUS_LABELS[value] || str(value).replaceAll("_", " "); }
   function githubUrl(doc) {
     return REPO + "/blob/main/" + str(doc.path).split("/").map(encodeURIComponent).join("/") +
@@ -346,7 +374,8 @@
       byId=new Map(catalog.documents.map(doc=>[doc.id,doc]));
       populateFilters();
       const initialDoc=loadUrl();
-      els.generated.textContent=shortDate(catalog.generatedAt);
+      els.generated.textContent=jstText(catalog.generatedAt) || "未確認";
+      showCoverage(catalog);
       for (const [key,id] of [["topics","#metric-topics"],["runs","#metric-runs"],["reports","#metric-reports"],["references","#metric-references"]])
         $(id).textContent=(catalog.counts[key] || 0).toLocaleString("ja-JP");
       bindEvents();
