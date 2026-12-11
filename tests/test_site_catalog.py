@@ -36,6 +36,7 @@ class CatalogTests(unittest.TestCase):
     def test_counts_references_and_content(self):
         index = build_catalog(self.root)
         self.assertEqual(index["counts"],{"topics":1,"runs":1,"reports":1,"references":2,"total":5})
+        self.assertIsNone(index["coverage"])
         self.assertEqual(index["years"],["2026"])
         topic = next(doc for doc in index["documents"] if doc["kind"] == "topic")
         run = next(doc for doc in index["documents"] if doc["kind"] == "run")
@@ -72,7 +73,13 @@ class CatalogTests(unittest.TestCase):
                  "historical_backfill":{"from_jst":"2026-09-11T12:00:00+09:00",
                          "remaining_until_jst":"2026-11-23T00:00:00+09:00","last_verified_run_event":None},
                  "last_verified_at_jst":None}
+        state["historical_backfill"]["from_jst"]="20260911T120000+09:00"
         cursor.write_text(json.dumps(state))
+        self.assertEqual(build_catalog(self.root)["coverage"], {
+            "liveStart": state["live"]["bootstrap_from_jst"], "liveEnd": None,
+            "historyStart": "2026-09-11T12:00:00+09:00",
+            "historyEnd": state["historical_backfill"]["remaining_until_jst"],
+        })
         old = self.root / "runs/2026-11-23/midday.jsonl"
         old.write_text(json.dumps({"record_type":"run_event","run_name":"LLM Midday Brief",
                                   "classification":"DUPLICATE","topic_key":"acme/story/2026-11-23"})+"\n")
@@ -86,6 +93,7 @@ class CatalogTests(unittest.TestCase):
         state["last_verified_at_jst"]="2026-11-23T23:31:00+09:00"
         cursor.write_text(json.dumps(state))
         index = build_catalog(self.root)
+        self.assertEqual(index["coverage"]["liveEnd"],state["live"]["covered_through_jst"])
         self.assertEqual(index["counts"]["runs"],3)
         self.assertTrue(any(d.get("tags") == ["LLM Midday Brief"] for d in index["documents"]))
         event.unlink()
