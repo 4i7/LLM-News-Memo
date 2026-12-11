@@ -137,6 +137,12 @@
     const query = params.toString();
     history.replaceState(null, "", location.pathname + (query ? "?" + query : ""));
   }
+  function chronologyKey(value) {
+    // Articles may have sub-second precision; ordinary JST records omit the fraction.
+    // Pad both forms so timestamps within the same second compare chronologically.
+    return str(value).replace(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,6}))?(\+09:00)$/,
+      (_, second, fraction, offset) => second+"."+(fraction || "").padEnd(6, "0")+offset);
+  }
   function filterDocuments() {
     const terms = norm(state.query).split(/\s+/).filter(Boolean);
     return catalog.documents.filter(doc => {
@@ -149,8 +155,9 @@
       return terms.every(term => text.includes(term));
     }).sort((a,b) => {
       if (state.sort === "title") return str(a.title).localeCompare(str(b.title), "ja");
-      if (state.sort === "oldest") return str(a.sortDate).localeCompare(str(b.sortDate));
-      return str(b.sortDate).localeCompare(str(a.sortDate)) || str(a.title).localeCompare(str(b.title), "ja");
+      const left=chronologyKey(a.sortDate), right=chronologyKey(b.sortDate);
+      if (state.sort === "oldest") return left.localeCompare(right);
+      return right.localeCompare(left) || str(a.title).localeCompare(str(b.title), "ja");
     });
   }
   function addTag(parent, tag) {

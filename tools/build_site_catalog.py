@@ -6,7 +6,7 @@ import argparse
 import html
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlsplit
 
@@ -15,6 +15,12 @@ import mistune
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/4i7/LLM-News-Memo"
 DATE = re.compile(r"\b20\d{2}-\d{2}-\d{2}\b")
+ARTICLE_STAMP = re.compile(
+    r"20[0-9]{2}-[0-9]{2}-[0-9]{2}"
+    r"(?:T[0-9]{2}:[0-9]{2}(?::[0-9]{2}(?:\.[0-9]{1,6})?)?"
+    r"(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9]))?"
+)
+JST = timezone(timedelta(hours=9))
 FRONTMATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 
 
@@ -146,20 +152,32 @@ def run_events(path: Path, root: Path, topics: dict[str, dict]) -> list[dict]:
     return result
 
 
+def article_sort_date(value: object) -> str:
+    """Keep exact dates and normalize valid, explicitly zoned timestamps to JST."""
+    if not isinstance(value, str) or not ARTICLE_STAMP.fullmatch(value):
+        return ""
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    return parsed.astimezone(JST).isoformat() if parsed.tzinfo else parsed.date().isoformat()
+
+
 def article(path: Path, root: Path, kind: str) -> dict:
     name = relative(path, root)
     meta, body = frontmatter(path.read_text(encoding="utf-8"))
     heading = re.search(r"^#\s+(.+)$", body, re.MULTILINE)
     title = str(meta.get("title") or (heading.group(1) if heading else path.stem.replace("-", " ")))
     description = str(meta.get("description") or summary(body))
-    stamp = next((str(meta[key]) for key in ("updated", "timestamp", "created", "date") if isinstance(meta.get(key), str) and DATE.search(meta[key])), "")
+    dates = (article_sort_date(meta.get(key)) for key in ("updated", "timestamp", "created", "date"))
+    stamp = next((value for value in dates if value), "")
     if not stamp:
         found = DATE.search(name)
-        stamp = found.group(0) if found else ""
+        stamp = article_sort_date(found.group(0)) if found else ""
     tags = meta.get("tags") if isinstance(meta.get("tags"), list) else []
     return {
         "id": kind + ":" + name, "kind": kind, "path": name,
-        "title": title, "summary": description, "date": stamp, "sortDate": stamp,
+        "title": title, "summary": description, "date": stamp[:10], "sortDate": stamp,
         "year": stamp[:4], "status": str(meta.get("status") or "published"),
         "organizations": [], "tags": tags, "searchText": search_text(title, description, tags, body),
         "bodyHtml": render_markdown(body, name), "_summary_ja": meta.get("summary_ja")

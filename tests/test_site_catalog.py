@@ -47,6 +47,31 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("<strong>Markdown</strong>",report["bodyHtml"])
         self.assertIn("github.com/4i7/LLM-News-Memo/blob/main/okf/guide.md",report["bodyHtml"])
 
+    def test_article_dates_are_valid_and_use_jst(self):
+        cases = [
+            ("releases/official.md", "updated: 2026-01-01\ncreated: 2025-12-30\n", "2026-01-01"),
+            ("releases/jst.md", "timestamp: 2026-01-01T23:30:00+09:00\n", "2026-01-01T23:30:00+09:00"),
+            ("releases/fraction.md", "timestamp: 2026-01-01T23:30:00.7+09:00\n", "2026-01-01T23:30:00.700000+09:00"),
+            ("releases/utc.md", "created: 2025-12-31T15:10:00Z\n", "2026-01-01T00:10:00+09:00"),
+            ("releases/east.md", "date: 2026-01-01T01:30:00+12:00\n", "2025-12-31T22:30:00+09:00"),
+            ("releases/invalid-date.md", "updated: 2026-02-29\ncreated: 2024-02-29\n", "2024-02-29"),
+            ("releases/2026-03-01-local.md", "timestamp: 2026-07-30T12:13:00\n", "2026-03-01"),
+            ("releases/2026-03-02-prose.md", "timestamp: around 2026-08-01\n", "2026-03-02"),
+            ("releases/2026-02-31-invalid.md", "timestamp: 2026-02-28T10:00:00+01:60\n", ""),
+            ("releases/invalid-clock.md", "created: 2026-02-28T24:00:00Z\n", ""),
+            ("releases/invalid-layout.md", "created: 02/28/2026\n", ""),
+        ]
+        for name, meta, _ in cases:
+            path = self.root / "reports" / name
+            path.parent.mkdir(exist_ok=True)
+            path.write_text("---\n" + meta + "---\n# Report\n", encoding="utf-8")
+        docs = {doc["path"]: doc for doc in build_catalog(self.root)["documents"]}
+        for name, _, expected in cases:
+            with self.subTest(name=name):
+                doc = docs["reports/" + name]
+                self.assertEqual((doc["date"], doc["sortDate"], doc["year"]),
+                                 (expected[:10], expected, expected[:4]))
+
     def test_new_files_automatically_appear(self):
         before = build_catalog(self.root)["counts"]["topics"]
         original = json.loads((self.root / "topics/acme/story.json").read_text())
