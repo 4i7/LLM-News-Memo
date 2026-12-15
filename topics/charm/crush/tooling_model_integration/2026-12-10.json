@@ -1,0 +1,38 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "charm/crush/tooling_model_integration/2026-12-10",
+  "canonical_title": "Crush v1.0.0 interactive terminal",
+  "summary_ja": "Charmは12月10日にCrush v1.0.0を公開し、エージェントと利用者が操作を交代できる対話型ターミナルを追加しました。",
+  "aliases": [
+    "Crush",
+    "Crush v1.0.0"
+  ],
+  "organizations": [
+    "Charm"
+  ],
+  "products": [
+    "Crush",
+    "Crush v1.0.0"
+  ],
+  "event_type": "tooling_model_integration",
+  "first_seen_jst": "2026-12-15T23:26:10+09:00",
+  "last_seen_jst": "2026-12-15T23:26:10+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered_watch",
+  "treatment": "Reinclude only on material delta.",
+  "known_facts": [
+    "Interactive terminal supports agent/user handover.",
+    "Model-agnostic CLI supports Windows, macOS and Linux."
+  ],
+  "reinclude_only_if": [
+    "Independent long-session reliability and terminal handover tests"
+  ],
+  "sources": [
+    "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+    "https://appdevelopermagazine.com/terminal-coding-agent-crush-1.0-ships/"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.97,
+  "notes": "Release 2026-12-10 15:43 UTC (2026-12-11 00:43 JST); secondary report 2026-12-15; late discovery."
+}
