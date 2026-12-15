@@ -1,0 +1,41 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "sakana-ai/sakana-code-fugu-max-v2/model_release/2026-12-15",
+  "canonical_title": "Sakana Code and Fugu Max v2 launch",
+  "summary_ja": "Sakana AIは12月15日にApache 2.0のコアとCLIを備えるSakana Codeと、入力100万トークン1ドルのFugu Max v2を公開しました。",
+  "aliases": [
+    "Sakana Code",
+    "Fugu Max v2"
+  ],
+  "organizations": [
+    "Sakana AI"
+  ],
+  "products": [
+    "Sakana Code",
+    "Fugu Max v2"
+  ],
+  "event_type": "model_release",
+  "first_seen_jst": "2026-12-15T23:26:10+09:00",
+  "last_seen_jst": "2026-12-15T23:26:10+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered_watch",
+  "treatment": "Reinclude only on material delta.",
+  "known_facts": [
+    "Core and CLI Apache 2.0; replaceable control loop, tools, middleware and UI; WebAssembly middleware supported.",
+    "macOS desktop and macOS/Linux CLI; Windows pending.",
+    "API per million tokens: input $1, output $4.5, cached input $0.1.",
+    "Vendor benchmark results are not independent."
+  ],
+  "reinclude_only_if": [
+    "Windows support",
+    "Independent cost and benchmark results"
+  ],
+  "sources": [
+    "https://sakana.ai/sakana-code-release/",
+    "https://ai.watch.impress.co.jp/docs/news/2164954.html"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.97,
+  "notes": "Official publication/event date 2026-12-15, exact time unspecified; AI Watch published 15:38 JST."
+}
