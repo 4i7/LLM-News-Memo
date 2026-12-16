@@ -1,0 +1,41 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "proton/lumo-code-api/tooling_model_integration/2026-12-10",
+  "canonical_title": "Proton Lumo Code and API launch",
+  "summary_ja": "Protonは12月10日にコード編集やテスト実行に対応するLumo CodeとOpenAI互換のLumo APIを公開し、Lumo Ultraに月50ドル分のAPIクレジットを導入しました。",
+  "aliases": [
+    "Lumo Code",
+    "Lumo API",
+    "Lumo Ultra"
+  ],
+  "organizations": [
+    "Proton"
+  ],
+  "products": [
+    "Lumo Code",
+    "Lumo API",
+    "Lumo Ultra"
+  ],
+  "event_type": "tooling_model_integration",
+  "first_seen_jst": "2026-12-16T23:31:46+09:00",
+  "last_seen_jst": "2026-12-16T23:31:46+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered",
+  "treatment": "Track independently verified privacy properties, pricing and agent compatibility.",
+  "known_facts": [
+    "Official announcement dated 2026-12-10; exact publication/event time unspecified.",
+    "Lumo Code edits files and runs commands and tests; Proton describes it as open source.",
+    "Lumo API provides an OpenAI-compatible endpoint; Ultra includes $50 monthly API credits."
+  ],
+  "reinclude_only_if": [
+    "Material pricing, license, privacy audit or compatibility change."
+  ],
+  "sources": [
+    "https://proton.me/blog/lumo-code-api?trk=public_post_comment-text",
+    "https://explainx.ai/blog/proton-lumo-code-api-open-source-terminal-agent-december-2026"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.97,
+  "notes": "Late discovery; official source and secondary reporting; search for title and URL returned no matches; topics/proton absent."
+}
