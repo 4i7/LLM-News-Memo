@@ -1,0 +1,38 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "google/gemini-titanium/model_release/2026-12-16",
+  "canonical_title": "Google Gemini Titanium and Fairwind Beacon",
+  "summary_ja": "Googleは12月16日にサイバー防御特化モデルGemini Titaniumを発表し、追加審査を伴うFairwind Beaconの承認済みパートナーに提供を開始しました。",
+  "aliases": [
+    "Gemini Titanium",
+    "Fairwind Beacon"
+  ],
+  "organizations": [
+    "Google",
+    "Google DeepMind"
+  ],
+  "products": [
+    "Gemini Titanium",
+    "Fairwind Beacon"
+  ],
+  "event_type": "model_release",
+  "first_seen_jst": "2026-12-17T23:30:55+09:00",
+  "last_seen_jst": "2026-12-17T23:30:55+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered_watch",
+  "treatment": "Track access and independently validated defensive outcomes.",
+  "known_facts": [
+    "Google announced Gemini Titanium on December 16, 2026; access is limited to approved Fairwind Beacon partners.",
+    "Google reports 140 previously unknown Chromium vulnerabilities identified in its testing; vendor-reported, not independently verified."
+  ],
+  "reinclude_only_if": [
+    "Material access expansion, independent evaluation, or verified remediation outcomes."
+  ],
+  "sources": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.97,
+  "notes": "Publication date Dec 16, exact time and timezone unspecified; announcement and initial availability described together. Confidence applies to announcement, not performance claims."
+}
