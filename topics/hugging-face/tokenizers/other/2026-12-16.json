@@ -1,0 +1,37 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "hugging-face/tokenizers/other/2026-12-16",
+  "canonical_title": "Hugging Face tokenizers v1.0.0",
+  "summary_ja": "Hugging Faceは12月16日にtokenizers v1.0.0を公開し、旧版比最大50倍の高速化と99.99%のエンコードでのトークンID一致を報告しました。",
+  "aliases": [
+    "tokenizers v1",
+    "tokenizers 1.0"
+  ],
+  "organizations": [
+    "Hugging Face"
+  ],
+  "products": [
+    "tokenizers"
+  ],
+  "event_type": "other",
+  "first_seen_jst": "2026-12-18T23:26:10+09:00",
+  "last_seen_jst": "2026-12-18T23:26:10+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered",
+  "treatment": "Reinclude only on hard delta.",
+  "known_facts": [
+    "Vendor reports up to 50x speedup vs 0.23 and same token IDs in 99.99% of encodes.",
+    "Python, Rust and JavaScript APIs have breaking changes; editable Tokenizer and immutable CompiledTokenizer separated."
+  ],
+  "reinclude_only_if": [
+    "Independent throughput, token ID mismatch cases, migration regressions"
+  ],
+  "sources": [
+    "https://huggingface.co/blog/tokenizers-v1-release",
+    "https://huggingface.co/docs/tokenizers/main/en/migration"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.97,
+  "notes": "Official publication and release date as in topic key; exact time not provided. Vendor performance claims not independently verified. Partial live coverage."
+}
