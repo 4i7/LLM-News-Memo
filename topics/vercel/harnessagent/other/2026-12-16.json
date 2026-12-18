@@ -1,0 +1,37 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "vercel/harnessagent/other/2026-12-16",
+  "canonical_title": "HarnessAgent v2 durable execution",
+  "summary_ja": "Vercelは12月16日にHarnessAgent v2を公開し、永続バックエンドを指定した場合の障害復旧とプロセスをまたぐセッション制御を追加しました。",
+  "aliases": [
+    "HarnessAgent v2",
+    "AI SDK HarnessAgent"
+  ],
+  "organizations": [
+    "Vercel"
+  ],
+  "products": [
+    "HarnessAgent"
+  ],
+  "event_type": "other",
+  "first_seen_jst": "2026-12-18T23:26:10+09:00",
+  "last_seen_jst": "2026-12-18T23:26:10+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered",
+  "treatment": "Reinclude only on hard delta.",
+  "known_facts": [
+    "Stable id and durable World required; without World execution remains non-durable.",
+    "Adapters include Claude Code, Codex, fx, OpenCode and Pi; prompt, steer and cancel across processes.",
+    "v1 sessions incompatible with v2 adapters; new sessions required."
+  ],
+  "reinclude_only_if": [
+    "Independent crash recovery tests, migration compatibility, backend support"
+  ],
+  "sources": [
+    "https://vercel.com/changelog/harnessagent-v2-durable-execution"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.97,
+  "notes": "Official publication and release date as in topic key; exact time not provided. Vendor performance claims not independently verified. Partial live coverage."
+}
