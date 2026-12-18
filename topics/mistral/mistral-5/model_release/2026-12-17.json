@@ -1,0 +1,41 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "mistral/mistral-5/model_release/2026-12-17",
+  "canonical_title": "Mistral 5 Nano and Flash public preview",
+  "summary_ja": "MistralはNVIDIAと共同事前学習したMistral 5 NanoとFlashを12月17日に公開プレビューとして提供し、低価格APIと条件付きオープンウェイトを公開しました。",
+  "aliases": [
+    "NemoChonks",
+    "Mistral 5 Nano",
+    "Mistral 5 Flash"
+  ],
+  "organizations": [
+    "Mistral",
+    "NVIDIA"
+  ],
+  "products": [
+    "Mistral 5 Nano",
+    "Mistral 5 Flash"
+  ],
+  "event_type": "model_release",
+  "first_seen_jst": "2026-12-18T23:26:10+09:00",
+  "last_seen_jst": "2026-12-18T23:26:10+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered",
+  "treatment": "Reinclude only on hard delta.",
+  "known_facts": [
+    "Nano 95B total / 6.7B active; Flash 422B / 24.1B active.",
+    "Preview API prices per million tokens: Nano $0.105 input / $0.30 output; Flash $0.21 / $0.60.",
+    "Both support 1M context and up to 256k output; modified MIT ecosystem license, not unrestricted MIT."
+  ],
+  "reinclude_only_if": [
+    "GA, license changes, independent task cost and quantized inference results"
+  ],
+  "sources": [
+    "https://mistral.ai/news/mistral-5/",
+    "https://docs.mistral.ai/fr/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.97,
+  "notes": "Official publication and release date as in topic key; exact time not provided. Vendor performance claims not independently verified. Partial live coverage."
+}
