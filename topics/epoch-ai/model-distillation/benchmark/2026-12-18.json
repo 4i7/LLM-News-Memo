@@ -1,0 +1,37 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "epoch-ai/model-distillation/benchmark/2026-12-18",
+  "canonical_title": "Evidence of distillation in AI models' outputs",
+  "summary_ja": "Epoch AIは131モデルの出力を比較しKimi K3とGLM-5.3がClaude Fable 5に強く類似すると報告しましたが、蒸留の因果関係は証明していません。",
+  "aliases": [
+    "Model Similarity explorer",
+    "Evidence of distillation in AI models' outputs"
+  ],
+  "organizations": [
+    "Epoch AI"
+  ],
+  "products": [
+    "Model Similarity explorer"
+  ],
+  "event_type": "benchmark",
+  "first_seen_jst": "2026-12-19T23:29:51+09:00",
+  "last_seen_jst": "2026-12-19T23:29:51+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered_watch",
+  "treatment": "Reinclude only on material verified delta.",
+  "known_facts": [
+    "Published December 18, 2026; exact time unavailable.",
+    "131 models compared across science, legal, Python and fiction.",
+    "Output similarity does not establish distillation or capability transfer."
+  ],
+  "reinclude_only_if": [
+    "Independent replication, material methodology or availability change, or corrected findings."
+  ],
+  "sources": [
+    "https://epoch.ai/publications/evidence-of-distillation"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.97,
+  "notes": "Primary source verified; confidence applies to publication and reported claims, not causal inference or independent replication."
+}
