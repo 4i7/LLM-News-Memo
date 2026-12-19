@@ -1,0 +1,37 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "google/gemini-helium/model_release/2026-12-18",
+  "canonical_title": "Gemini Helium release",
+  "summary_ja": "Googleは高速・高頻度のエージェント処理向けGemini Heliumを公開し、100万トークンの文脈長と入力1.50ドル・出力7.50ドルの百万トークン単価を発表しました。",
+  "aliases": [
+    "Gemini Helium",
+    "Gemini Helium release"
+  ],
+  "organizations": [
+    "Google"
+  ],
+  "products": [
+    "Gemini Helium"
+  ],
+  "event_type": "model_release",
+  "first_seen_jst": "2026-12-19T23:29:51+09:00",
+  "last_seen_jst": "2026-12-19T23:29:51+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered_watch",
+  "treatment": "Reinclude only on material verified delta.",
+  "known_facts": [
+    "Announced December 18, 2026; exact publication time unavailable.",
+    "1M context; $1.50 input and $7.50 output per million tokens.",
+    "Google reports 20–30% lower estimated live coding cost at medium thinking versus Hydrogen; internal evaluation."
+  ],
+  "reinclude_only_if": [
+    "Independent replication, material methodology or availability change, or corrected findings."
+  ],
+  "sources": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.97,
+  "notes": "Primary source verified; confidence applies to publication and reported claims, not causal inference or independent replication."
+}
