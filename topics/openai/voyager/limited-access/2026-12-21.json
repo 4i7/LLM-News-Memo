@@ -1,0 +1,40 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "openai/voyager/limited-access/2026-12-21",
+  "canonical_title": "OpenAI Voyager and GPT-Ada limited access",
+  "summary_ja": "OpenAIはVoyagerを発表し、企業・研究機関との限定的な協業を通じてGPT-Adaなどの開発中の能力を提供します。",
+  "aliases": [
+    "Voyager",
+    "GPT-Ada"
+  ],
+  "organizations": [
+    "OpenAI"
+  ],
+  "products": [
+    "Voyager",
+    "GPT-Ada"
+  ],
+  "event_type": "model_release",
+  "first_seen_jst": "2026-12-21T23:34:48+09:00",
+  "last_seen_jst": "2026-12-21T23:34:48+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered_watch",
+  "treatment": "Track partner access and verified capabilities.",
+  "known_facts": [
+    "Announced December 21, 2026; exact publication time not established.",
+    "Voyager offers selected organizations access to emerging capabilities; GPT-Ada is the first model.",
+    "Reuters reports restricted initial use cases; general API access and pricing not established."
+  ],
+  "reinclude_only_if": [
+    "Expanded availability, pricing, independent evaluations or material safety findings."
+  ],
+  "sources": [
+    "https://openai.com/index/voyager/",
+    "https://openai.com/index/gpt-ada-physics/",
+    "https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.97,
+  "notes": "Publication date confirmed; exact time unknown."
+}
