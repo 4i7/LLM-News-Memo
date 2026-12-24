@@ -1,0 +1,41 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "tencent/hy4.1-flash/model_release/2026-12-24",
+  "canonical_title": "Tencent Hy4.1 flash open weights",
+  "summary_ja": "Tencentは12月24日に総220B・活性12Bで1Mコンテキストに対応するHy4.1 flashとINT4版のウェイトを公開しました。",
+  "aliases": [
+    "Hy4.1 flash",
+    "Hy4.1 flash-INT4"
+  ],
+  "organizations": [
+    "Tencent"
+  ],
+  "products": [
+    "Hy4.1 flash",
+    "Hy4.1 flash-INT4"
+  ],
+  "event_type": "model_release",
+  "first_seen_jst": "2026-12-24T23:29:27+09:00",
+  "last_seen_jst": "2026-12-24T23:29:27+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered_watch",
+  "treatment": "Repeat only on material delta.",
+  "known_facts": [
+    "Official update dated 2026-12-24; exact event time not established.",
+    "220B total including 64B Engram, 12B active; text/image input, 1M context.",
+    "Open weights under Tencent Hy license; vendor reports OSWorld 2.1 74.9%, +6.8 points vs Hy4 flash; pricing unchanged."
+  ],
+  "reinclude_only_if": [
+    "Independent benchmark",
+    "Quantized memory and throughput",
+    "API availability changes"
+  ],
+  "sources": [
+    "https://huggingface.co/tencent/Hy4.1-flash",
+    "https://hunyuan.tencent.com/model/hy-model/update-log"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.97,
+  "notes": "Partial research; vendor claims not independently reproduced; date-only primary source."
+}
