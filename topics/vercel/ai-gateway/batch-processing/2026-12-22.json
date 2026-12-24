@@ -1,0 +1,40 @@
+{
+  "record_type": "topic",
+  "schema_version": 2,
+  "topic_key": "vercel/ai-gateway/batch-processing/2026-12-22",
+  "canonical_title": "Vercel AI Gateway batch processing beta",
+  "summary_ja": "Vercelは12月22日にプロバイダーの割引料金を適用するAI Gatewayの非同期バッチ処理をベータ公開しましたが、ZDRには対応しません。",
+  "aliases": [
+    "AI Gateway",
+    "Batch processing"
+  ],
+  "organizations": [
+    "Vercel"
+  ],
+  "products": [
+    "AI Gateway",
+    "Batch processing"
+  ],
+  "event_type": "tooling_model_integration",
+  "first_seen_jst": "2026-12-24T23:29:27+09:00",
+  "last_seen_jst": "2026-12-24T23:29:27+09:00",
+  "last_report": "LLM Night Lite",
+  "coverage_status": "covered_watch",
+  "treatment": "Repeat only on material delta.",
+  "known_facts": [
+    "Official changelog dated 2026-12-22; exact publication time unknown.",
+    "Native provider batch APIs, discounted provider pricing, zero gateway markup, no payload storage at Vercel.",
+    "Upstream retention applies; ZDR and Audited ZDR submissions fail."
+  ],
+  "reinclude_only_if": [
+    "GA",
+    "Provider coverage",
+    "Retention or pricing changes"
+  ],
+  "sources": [
+    "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway"
+  ],
+  "seed_basis": "scheduled_run",
+  "confidence": 0.97,
+  "notes": "Partial research; vendor claims not independently reproduced; date-only primary source."
+}
